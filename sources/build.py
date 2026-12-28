@@ -1,0 +1,11 @@
+# Reconstruit index.html et 404.html : python3 sources/build.py (depuis la racine du dépôt)
+import json,re,pathlib
+ic=json.load(open('sources/icons-fluent.json'))
+s=open('sources/shell.html').read()
+s=s.replace('<span class="su">SUN</span><span class="mo">MOON</span>','<span class="su"></span><span class="mo"></span>')
+s=s.replace("ths.querySelector('.su').innerHTML=I('lightbulb');ths.querySelector('.mo').innerHTML=I('star-filled')||I('star');","ths.querySelector('.su').innerHTML=I('sun');ths.querySelector('.mo').innerHTML=I('moon');")
+s=s.replace("  $$('.nv').forEach(a=>a.toggleAttribute('aria-current',a.dataset.id===p.id)||a.removeAttribute('aria-current'));\n  $$('.nv').forEach(a=>{if(a.dataset.id===p.id)a.setAttribute('aria-current','page')});","  $$('.nv').forEach(a=>{if(a.dataset.id===p.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});")
+for m in set(re.findall(r'\{\{([a-z-]+)\}\}',s)): s=s.replace('{{'+m+'}}',ic[m])
+s=s.replace('__ICONS__',json.dumps(ic,ensure_ascii=False)).replace('__CONTENT__',open('sources/content.js').read())
+s=s.replace('</body>','<!-- Icônes : Fluent UI System Icons de Microsoft (licence MIT). -->\n</body>')
+open('index.html','w').write(s);open('404.html','w').write(s);print(len(s)//1024,'Ko')
