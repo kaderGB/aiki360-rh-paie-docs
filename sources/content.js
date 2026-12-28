@@ -90,12 +90,22 @@ ${msg('info','Pointage hors connexion','<p>Un pointage fait sans réseau garde l
 
 /* ---------------- Pilotage ---------------- */
 {id:'tableau-de-bord',g:'Pilotage',t:'Accueil et rapports RH',ic:'dashboard',
- lead:'L\'accueil résume la journée. Les rapports donnent la photographie de l\'effectif.',
+ lead:'L\'accueil résume la journée. Les rapports donnent la photographie de l\'effectif et le turnover.',
  body:()=>`${roles('rh','man')}
 <h2 id="accueil">Accueil</h2>
 <p>Présents et absents du jour, demandes à traiter, masse salariale du mois, recrutements en cours et effectif par département. La liste « À traiter » regroupe ce qui attend une décision : congés, notes de frais, échéances proches.</p>
 <h2 id="rapports">Rapports RH</h2>
 <p>${path('Pilotage','Rapports RH')} : effectif, répartition femmes et hommes, âge moyen, ancienneté moyenne, entrées et sorties.</p>
+<h2 id="turnover">Turnover du personnel</h2>
+<p>Dans les rapports RH, la carte Turnover se calcule toute seule à partir des dates d'entrée et de sortie des fiches. Choisissez la période : 12 derniers mois, année en cours, année précédente, trimestre en cours ou mois précédent.</p>
+${tbl(['Indicateur','Calcul'],[
+ ['Effectif moyen','(effectif au début + effectif à la fin) / 2'],
+ ['Taux de turnover','((entrées + sorties) / 2) / effectif moyen × 100'],
+ ['Taux de départ','sorties / effectif moyen × 100'],
+ ['Départs volontaires','démissions / effectif moyen × 100'],
+ ['Taux de stabilité','salariés présents du premier au dernier jour / effectif au début × 100']])}
+<p>La carte montre aussi le turnover mois par mois sur un an, les sorties par motif et le détail par département. Le bouton « Excel » télécharge la synthèse, les mois, les départements et la liste des entrées et sorties.</p>
+${msg('info','Des sorties bien datées','<p>Le calcul repose sur la date et le motif de sortie saisis sur la fiche. Une fiche sortie sans date n\'est pas comptée.</p>')}
 <h2 id="theme">Mode clair et mode sombre</h2>
 <p>L'interrupteur à côté de votre photo de profil passe du mode clair au mode sombre. Le choix est gardé sur l'appareil.</p>`},
 
