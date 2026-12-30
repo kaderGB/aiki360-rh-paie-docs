@@ -248,6 +248,7 @@ ${steps([
  ['Les documents demandés','CV toujours, puis au choix lettre de motivation, diplômes, pièce d\'identité.']])}
 <h2 id="lien">Partager le lien</h2>
 <p>Après publication, copiez le lien de l'offre et partagez-le sur WhatsApp, Facebook ou LinkedIn. Les candidats postulent depuis leur téléphone, sans compte, avec des fichiers PDF, Word ou photo de 5 Mo chacun.</p>
+<p>Le candidat lit d'abord l'offre, puis touche « Postuler à cette offre » : une page de candidature s'ouvre, en 5 étapes (coordonnées, parcours, documents, message, vérification). Chaque étape est contrôlée avant de passer à la suivante, et le candidat relit tout avant d'envoyer. Ses réponses restent sur son téléphone s'il revient en arrière.</p>
 <h2 id="trier">Trier les candidatures</h2>
 <p>Chaque candidature reçoit un score sur 100 calculé à partir des critères de l'offre. Les étapes se suivent dans l'ordre :</p>
 <div class="flow">${['Nouvelles','Présélection','Pré-entretien','Entretien','Offre','Embauchés'].map((x,i)=>`<span class="flow-s">${x}</span>${i<5?I('chevron-right'):''}`).join('')}</div>
