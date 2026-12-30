@@ -366,10 +366,10 @@ ${steps([['L\'IT lance la revue','Console IT, onglet « Revue trimestrielle », 
 <p>Chaque revue s\'exporte en Excel pour l\'auditeur ou le commissaire aux comptes.</p>`},
 
 {id:'masquer-montants',g:'Sécurité',t:'Masquer les montants',ic:'unlock',
- lead:'Les montants à l\'écran peuvent être grisés d\'un clic, pour travailler devant d\'autres personnes.',
+ lead:'Les montants à l\'écran peuvent être masqués par des étoiles d\'un clic, pour travailler devant d\'autres personnes.',
  body:()=>`${roles('rh','man','sal')}
-<p>L\'icône de l\'œil, en haut à côté du bouton clair/sombre, grise tous les montants : salaires, paie, coûts, primes. Le réglage est gardé sur cet appareil. Chaque carte a alors son propre œil pour afficher seulement ses montants, le temps de la session.</p>
-${msg('info','Documents','<p>Les PDF, impressions et exports Excel sont toujours complets : seul l\'écran est grisé.</p>')}`},
+<p>L\'icône de l\'œil, en haut à côté du bouton clair/sombre, remplace tous les montants par des étoiles (*****) : salaires, paie, coûts, primes. Le réglage est gardé sur cet appareil. Chaque carte a alors son propre œil pour afficher seulement ses montants, le temps de la session.</p>
+${msg('info','Documents','<p>Les PDF, impressions et exports Excel sont toujours complets : seul l\'écran est masqué.</p>')}`},
 
 {id:'tracabilite',g:'Sécurité',t:'Traçabilité',ic:'page',
  lead:'Le journal de toutes les actions : qui, quand, quoi.',
