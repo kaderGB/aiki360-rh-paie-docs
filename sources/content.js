@@ -1,7 +1,7 @@
 /* Contenu de la documentation aiki360. Chaque page : id, groupe, titre, icône, résumé, rôles, corps (HTML). */
-const R={rh:'RH',man:'Manager',sal:'Salarié'};
+const R={rh:'RH',man:'Manager',sal:'Salarié',it:'IT'};
 const loz=(t,k)=>`<span class="loz loz-${k||'default'}">${t}</span>`;
-const roles=(...k)=>`<div class="roles"><span class="roles-l">Pour</span>${k.map(x=>loz(R[x],x==='rh'?'brand':x==='man'?'discovery':'success')).join('')}</div>`;
+const roles=(...k)=>`<div class="roles"><span class="roles-l">Pour</span>${k.map(x=>loz(R[x],x==='rh'?'brand':x==='man'?'discovery':x==='it'?'warning':'success')).join('')}</div>`;
 const msg=(k,t,b)=>`<section class="smsg smsg-${k}" role="note"><span class="smsg-i">${I({info:'info',success:'check-circle',warning:'warning',danger:'error',discovery:'lightbulb'}[k])}</span><div><h4>${t}</h4>${b}</div></section>`;
 const steps=a=>`<ol class="steps">${a.map(([t,d])=>`<li><div class="st-t">${t}</div>${d?`<div class="st-d">${d}</div>`:''}</li>`).join('')}</ol>`;
 const path=(...a)=>`<span class="path">${a.map(x=>`<span>${x}</span>`).join(I('chevron-right'))}</span>`;
@@ -58,18 +58,19 @@ ${msg('warning','Faites valider les taux de paie','<p>Les taux de cotisation et 
  lead:'Chaque compte a un rôle. Le rôle décide des pages visibles et des actions possibles, et le serveur vérifie chaque action.',
  body:()=>`
 <h2 id="tableau">Qui voit quoi</h2>
-${tbl(['Page',loz('RH','brand'),loz('Manager','discovery'),loz('Salarié','success')],[
- ['Accueil','Toute l\'entreprise','Son équipe','Mon espace'],
- ['Salariés','Tous','Son équipe','Non'],
- ['Organigramme','Oui','Oui','Oui'],
- ['Présences et congés','Tous','Son équipe','Les siens'],
- ['Paie, déclarations, frais','Oui','Non','Ses bulletins et ses frais'],
- ['Recrutement','Oui','Non','Non'],
- ['Évaluations et formations','Toutes','Son équipe','Les siennes'],
- ['Annonces','Publie','Lit','Lit'],
- ['Paramètres','Oui','Non','Non']])}
+${tbl(['Page',loz('RH','brand'),loz('Manager','discovery'),loz('Salarié','success'),loz('IT','warning')],[
+ ['Accueil','Toute l\'entreprise','Son équipe','Mon espace','Console IT'],
+ ['Salariés','Tous','Son équipe','Non','Nom, poste et statut seulement'],
+ ['Organigramme','Oui','Oui','Oui','Non'],
+ ['Présences et congés','Tous','Son équipe','Les siens','Non'],
+ ['Paie, déclarations, frais','Oui','Non','Ses bulletins et ses frais','Non'],
+ ['Recrutement','Oui','Non','Non','Non'],
+ ['Évaluations et formations','Toutes','Son équipe','Les siennes','Non'],
+ ['Annonces','Publie','Lit','Lit','Non'],
+ ['Paramètres','Oui','Non','Non','Non'],
+ ['Comptes et sécurité','Demande (ou gère, sans IT)','Demande pour son équipe','Non','Gère']])}
 <h2 id="changer">Changer le rôle d'une personne</h2>
-<p>${path('Paramètres','Utilisateurs et rôles')}. Un accès peut être désactivé à tout moment : la personne ne voit plus rien dès sa prochaine action. La fiche salarié reste conservée.</p>
+<p>${path('Paramètres','Utilisateurs et rôles')}. Sans compte IT, le RH crée, désactive et change les accès lui-même. Avec un compte IT, le RH envoie une demande et l'IT l'exécute (voir ${'<a href="#role-it">Rôle IT et demandes d\'accès</a>'}). La fiche salarié reste toujours conservée.</p>
 ${msg('info','Contrôlé par le serveur','<p>Un manager ou un salarié reçoit seulement sa part des données. Même en modifiant l\'application dans son navigateur, il ne peut pas lire ni changer ce que son rôle n\'autorise pas.</p>')}`},
 
 {id:'hors-connexion',g:'Bien démarrer',t:'Installer l\'app et travailler hors connexion',ic:'mobile',
@@ -338,8 +339,37 @@ ${msg('warning','Téléphone perdu','<p>Écrivez au support aiki360 depuis votre
 {id:'verrouillage',g:'Sécurité',t:'Verrouillage automatique',ic:'unlock',
  lead:'Quand personne ne touche l\'application, elle se verrouille sans rien fermer.',
  body:()=>`
-<p>Après 2 minutes sans activité (réglable de 1 à 30 minutes dans ${path('Paramètres','Sécurité')}), un écran « Session verrouillée » cache l'application. Après le mot de passe, et le code si le compte en a un, la personne reprend sur la même page, avec ce qu'elle avait tapé.</p>
+<p>Après 2 minutes sans activité (réglable de 1 à 30 minutes dans ${path('Paramètres','Sécurité')}, ou par l\'IT dans sa console quand l\'entreprise a un compte IT), un écran « Session verrouillée » cache l'application. Après le mot de passe, et le code si le compte en a un, la personne reprend sur la même page, avec ce qu'elle avait tapé.</p>
 <ul class="list"><li>Une application rouverte après le délai s'ouvre verrouillée.</li><li>Sans réseau, le mot de passe est vérifié sur l'appareil.</li><li>Après 5 erreurs, le compte est déconnecté.</li><li>Le bouton « Verrouiller maintenant » sert quand on quitte son poste.</li></ul>`},
+
+{id:'role-it',g:'Sécurité',t:'Rôle IT et demandes d\'accès',ic:'people-group',
+ lead:'Le RH demande, l\'IT exécute. Les comptes et la sécurité sont gérés par une personne qui ne voit ni les salaires ni les dossiers.',
+ body:()=>`${roles('rh','it','man')}
+<h2 id="pourquoi">Pourquoi un rôle IT</h2>
+<p>Celui qui prépare la paie ne devrait pas aussi créer les comptes et régler la sécurité. Avec un compte IT, chaque accès a deux personnes : celle qui le demande et celle qui l'exécute. Personne ne valide sa propre demande, et tout est inscrit au journal des accès.</p>
+${msg('info','Ce que l\'IT ne voit pas','<p>Salaires, bulletins, paie, évaluations, dossiers : ces données restent réservées au RH, et le serveur le vérifie. Pour relier un compte à une personne, l\'IT voit seulement le nom, le poste et le statut de la fiche.</p>')}
+<h2 id="installer">Mettre en place le compte IT</h2>
+${steps([['Créer l\'accès IT','Le RH ouvre '+path('Paramètres','Utilisateurs et rôles')+', choisit le rôle « IT », saisit l\'adresse e-mail et crée l\'accès. Aucune fiche salarié n\'est demandée.'],['Activer la double vérification','À sa première connexion, l\'IT arrive sur la console IT. Dans l\'onglet Sécurité, il active son code à 6 chiffres.'],['Le RH passe aux demandes','Dès qu\'un compte IT est actif, le formulaire du RH devient « Demander un accès » et les réglages de sécurité de l\'entreprise passent en lecture.']])}
+<h2 id="demander">Demander un accès (RH)</h2>
+<p>${path('Paramètres','Utilisateurs et rôles')}. Choisissez le rôle, la fiche salarié, l\'adresse e-mail et le motif, puis envoyez. Sur chaque compte, « Demander la désactivation », « Demander la réactivation » et « Changer de rôle » envoient aussi une demande. Le statut s\'affiche dans « Demandes d\'accès » : en attente, approuvée ou refusée avec la raison.</p>
+${msg('success','Départ d\'un salarié','<p>Quand une personne est marquée « Sorti » dans Personnel et qu\'elle a encore un accès, aiki360 envoie seul la demande de désactivation à l\'IT.</p>')}
+<h2 id="manager">Demander un accès (manager)</h2>
+<p>Dans « Mon équipe », la carte « Accès à l\'app pour mon équipe » permet de demander un accès salarié pour un membre de son équipe. Un manager ne peut pas demander un accès RH ou IT.</p>
+<h2 id="console">La console IT</h2>
+${tbl(['Onglet','Ce qu\'on y fait'],[['Demandes','Approuver ou refuser chaque demande. Pour une création, choisir l\'envoi du lien par e-mail ou par WhatsApp.'],['Comptes','Dernière connexion, code de vérification, points d\'attention ; désactiver, réactiver, changer de rôle ; créer un accès en urgence.'],['Revue trimestrielle','Revoir chaque compte une fois par trimestre.'],['Sécurité','Exiger le code pour les comptes RH et IT, régler le verrouillage automatique.'],['Journal','Toutes les opérations sur les accès, avec recherche et export Excel.']])}
+${msg('warning','Garde-fous','<p>Le dernier compte RH actif ne peut pas être désactivé. Personne ne modifie son propre accès. Exiger le code demande d\'avoir soi-même activé son code.</p>')}`},
+
+{id:'revue-acces',g:'Sécurité',t:'Revue trimestrielle des accès',ic:'overview',
+ lead:'Chaque trimestre, l\'IT vérifie que chaque compte est encore justifié, et le RH contresigne.',
+ body:()=>`${roles('it','rh')}
+${steps([['L\'IT lance la revue','Console IT, onglet « Revue trimestrielle », « Lancer la revue ». La liste des comptes est figée avec leurs points d\'attention : a quitté l\'entreprise, jamais connecté, aucune connexion depuis 90 jours, compte RH ou IT sans code.'],['L\'IT décide pour chaque compte','Garder, retirer l\'accès ou changer de rôle. Un retrait ou un changement demande une raison.'],['L\'IT envoie au RH','La revue part chez le RH, qui voit un bandeau « attend votre contre-signature ».'],['Le RH contresigne','Il relit les décisions, puis contresigne : les retraits et changements de rôle s\'appliquent tout de suite. Il peut aussi renvoyer la revue à l\'IT avec une explication.']])}
+<p>Chaque revue s\'exporte en Excel pour l\'auditeur ou le commissaire aux comptes.</p>`},
+
+{id:'masquer-montants',g:'Sécurité',t:'Masquer les montants',ic:'unlock',
+ lead:'Les montants à l\'écran peuvent être grisés d\'un clic, pour travailler devant d\'autres personnes.',
+ body:()=>`${roles('rh','man','sal')}
+<p>L\'icône de l\'œil, en haut à côté du bouton clair/sombre, grise tous les montants : salaires, paie, coûts, primes. Le réglage est gardé sur cet appareil. Chaque carte a alors son propre œil pour afficher seulement ses montants, le temps de la session.</p>
+${msg('info','Documents','<p>Les PDF, impressions et exports Excel sont toujours complets : seul l\'écran est grisé.</p>')}`},
 
 {id:'tracabilite',g:'Sécurité',t:'Traçabilité',ic:'page',
  lead:'Le journal de toutes les actions : qui, quand, quoi.',
